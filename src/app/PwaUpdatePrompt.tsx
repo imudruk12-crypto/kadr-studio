@@ -71,7 +71,7 @@ export function PwaUpdatePrompt({ flush, mobile = false }: { flush: () => Promis
   }, [controller]);
   if (state.status === 'idle' || state.status === 'waiting') return null;
   const updating = state.status === 'updating';
-  const message = state.status === 'error' ? state.error : updating ? 'Finishing your work before updating…' : 'A new version of Open-SCRL is ready.';
+  const message = state.status === 'error' ? state.error : updating ? 'Finishing your work before updating…' : 'A new version of Kadr Studio is ready.';
   const action = mobile ? 'btn h-11 flex-1 rounded-lg px-4 text-sm' : 'btn btn-sm shrink-0';
   // On phones the prompt is a full-width card (message above, 44px actions below) so the copy never
   // squeezes into a narrow column beside the buttons; on desktop it stays one compact row. CSS keeps the

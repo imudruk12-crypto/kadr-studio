@@ -9,7 +9,7 @@ for (const mobile of [false, true]) {
       const gate = new Promise<void>((resolve) => { release = resolve; });
       let requested!: () => void;
       const entryRequested = new Promise<void>((resolve) => { requested = resolve; });
-      await page.route('**/src/main.tsx', async (route) => {
+      await page.route((url) => url.pathname === '/src/main.tsx', async (route) => {
         requested();
         await gate;
         await route.continue();
@@ -17,11 +17,11 @@ for (const mobile of [false, true]) {
       await page.goto('/', { waitUntil: 'commit' });
       await entryRequested;
       try {
-        await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(10, 10, 12)');
+        await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(20, 19, 17)');
         await expect(page.locator('body')).toHaveCSS('margin', '0px');
-        const startup = page.getByRole('status', { name: 'Loading Open-SCRL', exact: true });
+        const startup = page.getByRole('status', { name: 'Loading Kadr Studio', exact: true });
         await expect(startup).toBeVisible();
-        await expect(startup).toContainText('Loading Open-SCRL…');
+        await expect(startup).toContainText('Loading Kadr Studio…');
         await expect(startup.locator('.app-loading-spinner')).toBeVisible();
         await expect(startup.locator('.app-loading-spinner')).toHaveCSS('animation-name', 'app-loading-spin');
         await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -31,7 +31,7 @@ for (const mobile of [false, true]) {
         release();
       }
       await expect(page.getByRole('button', { name: 'Create carousel', exact: true })).toBeVisible();
-      await expect(page.getByRole('status', { name: 'Loading Open-SCRL', exact: true })).toHaveCount(0);
+      await expect(page.getByRole('status', { name: 'Loading Kadr Studio', exact: true })).toHaveCount(0);
     });
 
     test('keeps a visible loading indicator while the editor downloads', async ({ page }) => {
@@ -70,13 +70,13 @@ for (const mobile of [false, true]) {
       const create = page.getByRole('button', { name: 'Create carousel', exact: true });
       try {
         await expect(create).toHaveCount(0);
-        await expect(page.getByRole('status', { name: 'Loading Open-SCRL', exact: true })).toBeVisible();
-        await expect(page.getByRole('status', { name: 'Loading Open-SCRL', exact: true })).toContainText('Loading Open-SCRL…');
+        await expect(page.getByRole('status', { name: 'Loading Kadr Studio', exact: true })).toBeVisible();
+        await expect(page.getByRole('status', { name: 'Loading Kadr Studio', exact: true })).toContainText('Loading Kadr Studio…');
       } finally {
         release();
       }
       await expect(create).toBeVisible();
-      await expect(page.getByRole('status', { name: 'Loading Open-SCRL', exact: true })).toHaveCount(0);
+      await expect(page.getByRole('status', { name: 'Loading Kadr Studio', exact: true })).toHaveCount(0);
 
       // Check the actual glyph source, rather than only the declared CSS family.
       const cdp = await page.context().newCDPSession(page);
@@ -117,7 +117,7 @@ for (const mobile of [false, true]) {
       const create = page.getByRole('button', { name: 'Create carousel', exact: true });
       try {
         await expect(create).toHaveCount(0);
-        await expect(page.getByRole('status', { name: 'Loading Open-SCRL', exact: true })).toBeVisible();
+        await expect(page.getByRole('status', { name: 'Loading Kadr Studio', exact: true })).toBeVisible();
       } finally {
         release();
       }

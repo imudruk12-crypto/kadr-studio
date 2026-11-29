@@ -9,7 +9,7 @@ test('creates a large project while keeping viewport canvases bounded', async ({
 
   await test.step('Create a 20-slide project with 10 layers per slide', async () => {
     await page.goto('/');
-    await expect(page.getByText('Open-SCRL').first()).toBeVisible();
+    await expect(page.getByText('Kadr Studio').first()).toBeVisible();
     await page.getByRole('button', { name: /create|start/i }).first().click();
     await expect(page.getByTitle('Zoom out')).toBeVisible();
     await page.getByRole('button', { name: 'Shapes' }).click();

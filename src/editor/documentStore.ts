@@ -16,6 +16,8 @@ import { canSwapPhotoFrames, filledPhotoFrames, setFramePhoto, shuffledPhotoIds 
 import { listProjectSummaries, preserveLegacyBackup, readProject, writeProject, type StoredProjectSummary } from '@/storage/database';
 import { assetRepository } from '@/assets/indexeddb/IndexedDbAssetRepository';
 import { useEditorSession } from './sessionStore';
+import type { DesignTemplate } from '@/core/templates/catalog';
+import { templateSlides } from '@/core/templates/buildLayers';
 
 enablePatches();
 
@@ -84,7 +86,7 @@ export interface EditorState {
   saveToDisk(): Promise<void>;
   openProject(id: string): Promise<void>;
   closeProject(): Promise<void>;
-  newProject(format?: Format, name?: string): Promise<void>;
+  newProject(format?: Format, name?: string, template?: DesignTemplate): Promise<void>;
   setFormat(format: Format): void;
   setDocName(name: string): void;
   addSlide(after?: string): void;
@@ -136,18 +138,29 @@ export interface EditorState {
 
 const newSlide = (): SlideRecord => ({ id: id(), background: { kind: 'solid', color: '#ffffff' }, layerOrder: [] });
 
-export function newDocument(format: Format = DEFAULT_FORMAT, name = 'Untitled'): ProjectDocumentV2 {
+export function newDocument(format: Format = DEFAULT_FORMAT, name = 'Untitled', template?: DesignTemplate): ProjectDocumentV2 {
   const now = Date.now();
-  const slide = newSlide();
+  const slides: SlideRecord[] = [];
+  const layers: Record<string, Layer> = {};
+  for (const page of template ? templateSlides(template, format) : []) {
+    const slide = newSlide();
+    slide.background = { kind: 'solid', color: page.color };
+    for (const layer of page.layers) {
+      layers[layer.id] = layer;
+      slide.layerOrder.push(layer.id);
+    }
+    slides.push(slide);
+  }
+  if (!slides.length) slides.push(newSlide());
   return {
     schemaVersion: 2,
     revision: 0,
     id: id(),
     name,
     format,
-    slideOrder: [slide.id],
-    slides: { [slide.id]: slide },
-    layers: {},
+    slideOrder: slides.map((slide) => slide.id),
+    slides: Object.fromEntries(slides.map((slide) => [slide.id, slide])),
+    layers,
     createdAt: now,
     updatedAt: now,
   };
@@ -324,9 +337,9 @@ export const useDocumentStore = create<EditorState>((set, get) => ({
     set({ activeProjectId: null, selectedSlideId: '', selectedLayerId: null, selectedLayerIds: [], past: [], future: [] });
     useEditorSession.getState().resetSelection();
   },
-  newProject: async (format = DEFAULT_FORMAT, name = 'Untitled') => {
+  newProject: async (format = DEFAULT_FORMAT, name = '', template) => {
     if (get().activeProjectId) await get().saveToDisk();
-    const doc = newDocument(format, name.trim() || 'Untitled');
+    const doc = newDocument(format, name.trim() || template?.name || 'Untitled', template);
     set({ doc, activeProjectId: doc.id, selectedSlideId: doc.slideOrder[0], selectedLayerId: null, selectedLayerIds: [], past: [], future: [], projects: sortProjects([summary(doc), ...get().projects]) });
     useEditorSession.getState().resetSelection(doc.slideOrder[0]);
     await get().saveToDisk();

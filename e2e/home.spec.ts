@@ -29,7 +29,7 @@ test.describe('desktop home', () => {
 
   test('creates a project with the chosen format and name', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1, name: 'Recent projects' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Шаблоны коллажей' })).toBeVisible();
 
     const formats = page.getByRole('radiogroup', { name: 'Canvas format' });
     await expect(formats.getByRole('radio')).toHaveCount(6);
@@ -61,8 +61,8 @@ test.describe('desktop home', () => {
     await expect(page.getByRole('heading', { name: 'No carousels yet' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Continue editing' })).toHaveCount(0);
     await expect(page.getByLabel('Search projects')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Create carousel', exact: true })).toBeInViewport();
-    await expect(page.getByRole('button', { name: 'New carousel', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'New carousel', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Create carousel', exact: true })).not.toBeInViewport();
   });
 
   test('recent projects shows the latest project once and opens it', async ({ page }) => {
@@ -174,7 +174,7 @@ test.describe('desktop home', () => {
 
     await page.getByRole('button', { name: 'New carousel', exact: true }).click();
     await expect(page.getByLabel('Project name')).toBeFocused();
-    await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBe(0);
+    await expect(page.getByLabel('Project name')).toBeInViewport();
   });
 
   test('footer states what the app is and where files stay', async ({ page }) => {
@@ -236,8 +236,8 @@ test.describe('phone home', () => {
     const scroller = page.locator('[data-home-scroll]');
     const createButton = page.getByRole('button', { name: 'Create carousel', exact: true });
 
-    await expect(createButton).toBeInViewport();
-    await expect(pill(page)).toBeHidden();
+    await expect(pill(page)).toBeVisible();
+    await expect(createButton).not.toBeInViewport();
 
     await scroller.evaluate((el) => el.scrollTo(0, el.scrollHeight));
     await expect(pill(page)).toBeVisible();
@@ -249,7 +249,6 @@ test.describe('phone home', () => {
     )).toBeGreaterThanOrEqual(8);
 
     await pill(page).tap();
-    await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBe(0);
     await expect(createButton).toBeInViewport();
     await expect(pill(page)).toBeHidden();
   });

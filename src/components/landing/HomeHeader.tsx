@@ -11,9 +11,10 @@ export function HomeHeader({ onNew, showNew, raised }: { onNew: () => void; show
       <div className="home-header-inner">
         <div className="home-brand">
           <AppLogo className="home-logo" />
-          <span className="home-brand-name app-wordmark">Open-SCRL</span>
+          <span className="home-brand-name app-wordmark">Kadr Studio</span>
         </div>
         <div className="home-header-actions">
+          <a className="kadr-project-link" href="#kadr-projects">Мои проекты</a>
           <span className="home-note" title="Projects are stored in this browser and never uploaded">
             <Lock size={12} strokeWidth={2.25} aria-hidden />
             Saved on this device

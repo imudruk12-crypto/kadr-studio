@@ -14,11 +14,11 @@ export default defineConfig({
       injectRegister: null,
       includeAssets: ['favicon.png', 'app-icon.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Open-SCRL',
-        short_name: 'Open-SCRL',
+        name: 'Kadr Studio',
+        short_name: 'Kadr Studio',
         description: 'Open-source photo grid + Instagram carousel maker',
-        theme_color: '#0a0a0c',
-        background_color: '#0a0a0c',
+        theme_color: '#141311',
+        background_color: '#141311',
         display: 'standalone',
         start_url: base,
         scope: base,
@@ -29,7 +29,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2}'],
         globIgnores: ['**/heic2any-*.js', '**/export.worker-*.js', '**/zip-*.js'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         runtimeCaching: [

@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type { Format } from '@/types';
 import type { GridTemplate } from '@/lib/grids';
+import type { DesignTemplate } from '@/core/templates/catalog';
 import { useEditor } from '@/store/editor';
 import type { ProjectSummary } from '@/store/editor';
 
@@ -20,27 +21,32 @@ export function useHomeActions() {
   const [creating, setCreating] = useState<string | null>(null);
   const [openingId, setOpeningId] = useState<string | null>(null);
   const [openError, setOpenError] = useState<string | null>(null);
+  const inFlight = useRef(false);
   const busy = creating !== null || openingId !== null;
 
-  const create = useCallback(async (format: Format, name: string, template?: GridTemplate) => {
-    if (busy) return;
+  const create = useCallback(async (format: Format, name: string, template?: GridTemplate | DesignTemplate) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    const design = template && 'pages' in template ? template : undefined;
     setOpenError(null);
     setCreating(template?.id ?? BLANK);
     try {
-      await newProject(format, name);
+      await newProject(format, name, design);
       // The new project is active and its first slide is selected, as on the editor's Grids panel.
-      if (template && useEditor.getState().activeProjectId) {
+      if (template && 'cells' in template && useEditor.getState().activeProjectId) {
         useEditor.getState().applyGrid(template, STARTER_GAP, STARTER_MARGIN);
       }
     } catch {
       // saveToDisk reports failures through the store's saveError banner.
     } finally {
+      inFlight.current = false;
       setCreating(null);
     }
-  }, [busy, newProject]);
+  }, [newProject]);
 
   const open = useCallback(async (project: Pick<ProjectSummary, 'id'>) => {
-    if (busy) return;
+    if (inFlight.current) return;
+    inFlight.current = true;
     setOpenError(null);
     setOpeningId(project.id);
     try {
@@ -50,9 +56,10 @@ export function useHomeActions() {
     } catch {
       setOpenError('This project could not be opened. Your saved data has not been changed.');
     } finally {
+      inFlight.current = false;
       setOpeningId(null);
     }
-  }, [busy, openProject]);
+  }, [openProject]);
 
   return { creating, openingId, openError, busy, create, open };
 }

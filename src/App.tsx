@@ -47,7 +47,7 @@ export default function App(){
   // Editor keyboard shortcuts live in EditorShell (see src/app/actions.ts).
   if (!ready && !loadError) return <AppLoading />;
   if (!ready) return <div className="studio-loading">
-    <AppLogo size={48} /><p className="heading-lg text-ink">Open-SCRL</p><div className="studio-loading-error"><p role="alert" className="text-sm leading-relaxed text-ink">Your projects could not be loaded. Your saved data has not been changed.</p><button className="btn btn-primary h-9 px-4 text-[13px]" onClick={() => { setLoadError(false); setLoadAttempt((n) => n + 1); }}>Retry loading</button></div>
+    <AppLogo size={48} /><p className="heading-lg text-ink">Kadr Studio</p><div className="studio-loading-error"><p role="alert" className="text-sm leading-relaxed text-ink">Your projects could not be loaded. Your saved data has not been changed.</p><button className="btn btn-primary h-9 px-4 text-[13px]" onClick={() => { setLoadError(false); setLoadAttempt((n) => n + 1); }}>Retry loading</button></div>
   </div>;
   const retrySave = async () => {
     setRetryingSave(true);
@@ -64,5 +64,5 @@ export default function App(){
       </div>}
       {mobile && <ToastViewport inline />}
     </div>}
-    <Suspense fallback={<AppLoading label={activeProjectId?'Opening editor':'Loading Open-SCRL'} />}>{activeProjectId?(mobile?<MobileEditorShell/>:<EditorShell/>):(mobile?<MobileHome/>:<LandingPage/>)}</Suspense>{!mobile && <ToastViewport/>}<PwaUpdatePrompt flush={flushPersistence} mobile={mobile}/></>;
+    <Suspense fallback={<AppLoading label={activeProjectId?'Opening editor':'Loading Kadr Studio'} />}>{activeProjectId?(mobile?<MobileEditorShell/>:<EditorShell/>):(mobile?<MobileHome/>:<LandingPage/>)}</Suspense>{!mobile && <ToastViewport/>}<PwaUpdatePrompt flush={flushPersistence} mobile={mobile}/></>;
 }

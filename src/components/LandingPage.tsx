@@ -14,6 +14,7 @@ import { Footer } from './landing/Footer';
 const VIEW_KEY = 'open-scrl:project-view';
 
 // The starters pull in the grid template catalogue; they sit below the create panel, so load them separately.
+const DesignLibrary = lazy(() => import('./home/DesignLibrary').then((m) => ({ default: m.DesignLibrary })));
 const GridStarters = lazy(() => import('./home/GridStarters').then((m) => ({ default: m.GridStarters })));
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,12 +53,12 @@ export function LandingPage() {
   };
 
   const focusCreate = () => {
-    scroller.current?.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    nameInput.current?.closest('section')?.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     nameInput.current?.focus({ preventScroll: true });
   };
 
   return (
-    <div className="home home-desktop">
+    <div className="home home-desktop kadr-home">
       <div className="home-scroll scrollbar-thin" ref={scroller} data-home-scroll onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 8)}>
         <div className="home-glow" aria-hidden />
         <HomeHeader onNew={focusCreate} showNew={!createVisible} raised={scrolled} />
@@ -69,6 +70,15 @@ export function LandingPage() {
             </div>
           )}
 
+          <Suspense fallback={<div className="kadr-library-loading" aria-label="Загрузка шаблонов" role="status" />}>
+            <DesignLibrary
+              format={format}
+              onFormatChange={setFormat}
+              pendingId={actions.creating}
+              busy={actions.busy}
+              onPick={(template) => void actions.create(format, name, template)}
+            />
+          </Suspense>
           <CreatePanel
             ref={nameInput}
             name={name}
@@ -93,6 +103,7 @@ export function LandingPage() {
             </details>
           </CreatePanel>
 
+          <div id="kadr-projects" className="kadr-projects">
           <ProjectsSection
             total={projects.length}
             visible={visible}
@@ -107,6 +118,7 @@ export function LandingPage() {
             openingId={actions.openingId}
             onOpen={(project) => void actions.open(project)}
           />
+          </div>
         </main>
         <Footer />
       </div>

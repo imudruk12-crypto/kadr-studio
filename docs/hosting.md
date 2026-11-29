@@ -1,5 +1,18 @@
 # Hosting the web app
 
+## Kadr Studio
+
+[Kadr Studio on GitHub Pages](https://imudruk12-crypto.github.io/kadr-studio/)
+publishes the root of the `gh-pages` branch. The source stays on `main`.
+Build releases with `SCRL_BASE_PATH=/kadr-studio/ bun run build` and
+`bun run bundle:check`. Publish the contents of `dist/` to `gh-pages` with
+a `.nojekyll` file at its root.
+
+The online editor is accessible from different devices. Each browser keeps
+its own projects and photos. Projects created on localhost stay on localhost.
+
+## Upstream Open-SCRL
+
 The web app is published at <https://heyportal.github.io/open-scrl/>. It runs
 entirely in the browser: the host serves the application files, while projects
 and imported photos remain in the visitor's local browser storage.

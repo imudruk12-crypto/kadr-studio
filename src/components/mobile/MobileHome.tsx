@@ -5,6 +5,7 @@ import { AppLogo } from '../AppLogo';
 import type { Format } from '@/types';
 import { FORMATS } from '@/lib/format';
 import { useEditor } from '@/store/editor';
+import { DesignLibrary } from '../home/DesignLibrary';
 import { GridStarters } from '../home/GridStarters';
 import { BLANK, useHomeActions } from '../home/useHomeActions';
 import { useNow } from '../home/useNow';
@@ -69,18 +70,18 @@ export default function MobileHome() {
 
   const scrollToCreate = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scroller.current?.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    createCard.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
   };
 
   const showPill = !createVisible && !keyboardOpen;
 
   return (
-    <div className="mobile-home home home-phone">
+    <div className="mobile-home home home-phone kadr-home">
       {/* Compact bar: fades in over the content once the large title scrolls away. */}
       <div aria-hidden className="home-topbar" data-collapsed={collapsed}>
         <div className="home-topbar-inner">
           <AppLogo className="home-logo home-logo-sm" size={26} />
-          <span className="home-brand-name app-wordmark">Open-SCRL</span>
+          <span className="home-brand-name app-wordmark">Kadr Studio</span>
         </div>
       </div>
 
@@ -95,8 +96,9 @@ export default function MobileHome() {
           <header className="home-phone-header">
             <div className="home-phone-brand">
               <AppLogo className="home-logo home-logo-lg" size={44} />
-              <h1 className="home-phone-title app-wordmark">Open-SCRL</h1>
+              <span className="home-phone-title app-wordmark">Kadr Studio</span>
             </div>
+            <a className="kadr-project-link" href="#kadr-projects">Мои проекты</a>
           </header>
 
           {actions.openError && (
@@ -106,6 +108,13 @@ export default function MobileHome() {
             </div>
           )}
 
+          <DesignLibrary
+            format={format}
+            onFormatChange={setFormat}
+            pendingId={actions.creating}
+            busy={actions.busy}
+            onPick={(template) => { mobileHaptic('confirm'); void actions.create(format, name, template); }}
+          />
           <NewCarouselCard
             ref={createCard}
             format={format}
@@ -127,6 +136,7 @@ export default function MobileHome() {
             />
           </details>
 
+          <div id="kadr-projects" className="kadr-projects">
           <ProjectList
             projects={projects}
             openingId={actions.openingId}
@@ -134,6 +144,7 @@ export default function MobileHome() {
             now={now}
             onOpen={(project) => { mobileHaptic('selection'); void actions.open(project); }}
           />
+          </div>
 
           <footer className="home-phone-footer">
             <Lock size={12} strokeWidth={2.25} aria-hidden />

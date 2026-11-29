@@ -88,9 +88,9 @@ export function ProjectsSection({ total, visible, query, onQueryChange, sort, on
   return (
     <section aria-labelledby="home-projects-title" className="home-section home-projects">
       <div className="home-toolbar" data-empty={total === 0}>
-        <h1 id="home-projects-title" className="home-section-title">
+        <h2 id="home-projects-title" className="home-section-title">
           Recent projects {total > 0 && <span className="home-count">{total}</span>}
-        </h1>
+        </h2>
         {total > 0 && (
           <div className="home-toolbar-controls">
             <label className="home-search">

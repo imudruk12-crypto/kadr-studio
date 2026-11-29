@@ -12,9 +12,11 @@ The mobile layout is used when the browser window is 767 px wide or narrower, or
 
 ## Home screen
 
-The page shows the Open-SCRL icon and a loading indicator while the app, bundled fonts, and saved projects get ready. The indicator appears before JavaScript downloads, including on slower connections, and respects reduced-motion preferences. Opening the editor shows the same indicator with “Opening editor…” until it is ready.
+The main screen starts with **Шаблоны коллажей**. Choose a collection, narrow by photo count, or search by title. Pick a canvas format and tap a template to create a project with editable text, shapes and photo frames. Use **Мои проекты** to reach previously saved projects.
 
-- **New carousel**: pick a canvas size from the cards (IG Portrait, IG Square, IG Story / Reels, IG Landscape, TikTok, or Pinterest; swipe sideways for the rest), type a name, and tap **Create carousel**. A blank name keeps the project called Untitled. Scrolling past the card shows a floating **New carousel** button above the bottom edge that scrolls back up to it; it hides while the keyboard is open.
+The page shows the Kadr Studio icon and a loading indicator while the app, bundled fonts, and saved projects get ready. The indicator appears before JavaScript downloads, including on slower connections, and respects reduced-motion preferences. Opening the editor shows the same indicator with “Opening editor…” until it is ready.
+
+- **New carousel**: pick a canvas size from the cards (IG Portrait, IG Square, IG Story / Reels, IG Landscape, TikTok, or Pinterest; swipe sideways for the rest), type a name, and tap **Create carousel**. A blank name keeps the project called Untitled. When the card is offscreen, the floating **New carousel** button takes you to it; it hides while the keyboard is open.
 - **Start from a grid layout**: expand this section to choose from eight photo layouts, such as a 2 × 2 grid or a 1 + 2 layout. Tapping one creates a project in the chosen size with that grid already placed.
 - **Recent projects**: each row shows the opening slides as a small strip (two or three for portrait and story carousels), the name, canvas size, slide count, and when it was last edited ("Edited 2 hours ago"). Tap a row to open it. A search box appears once you have more than three projects, with **Clear search** when nothing matches. Previews are drawn on the device only for rows near the screen.
 

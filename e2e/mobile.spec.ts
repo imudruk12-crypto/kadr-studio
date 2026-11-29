@@ -35,7 +35,7 @@ test.describe('mobile editor', () => {
 
     await test.step('Mobile home instead of the desktop landing page', async () => {
       await page.goto('/');
-      await expect(page.getByRole('heading', { name: 'Open-SCRL', level: 1 })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Шаблоны коллажей', level: 1 })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Create carousel', exact: true })).toBeVisible();
       await expect(page.getByRole('heading', { name: 'No carousels yet' })).toBeVisible();
       await expect(page.locator('.home-phone')).toBeVisible();
